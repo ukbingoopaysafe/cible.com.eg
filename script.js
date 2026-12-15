@@ -16,18 +16,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const menuToggle = document.querySelector('.menu-toggle');
     const navLinks = document.querySelector('.nav-links');
 
+    const setMenuOpen = (isOpen) => {
+        menuToggle.classList.toggle('active', isOpen);
+        navLinks.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    };
+
     menuToggle.addEventListener('click', () => {
-        menuToggle.classList.toggle('active');
-        navLinks.classList.toggle('open');
-        document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+        setMenuOpen(!navLinks.classList.contains('open'));
     });
 
     navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            menuToggle.classList.remove('active');
-            navLinks.classList.remove('open');
-            document.body.style.overflow = '';
-        });
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+            setMenuOpen(false);
+            menuToggle.focus();
+        }
     });
 
     // --- Scroll-reveal ---
@@ -42,44 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
 
     revealElements.forEach(el => revealObserver.observe(el));
-
-    // --- Counter animation ---
-    const counters = document.querySelectorAll('.stat-number');
-    let countersAnimated = false;
-
-    const animateCounters = () => {
-        if (countersAnimated) return;
-        countersAnimated = true;
-
-        counters.forEach(counter => {
-            const target = parseInt(counter.getAttribute('data-target'), 10);
-            const suffix = counter.getAttribute('data-suffix') || '';
-            const duration = 2000;
-            const start = performance.now();
-
-            const tick = (now) => {
-                const elapsed = now - start;
-                const progress = Math.min(elapsed / duration, 1);
-                // Ease-out cubic
-                const eased = 1 - Math.pow(1 - progress, 3);
-                counter.textContent = Math.floor(eased * target) + suffix;
-                if (progress < 1) requestAnimationFrame(tick);
-            };
-
-            requestAnimationFrame(tick);
-        });
-    };
-
-    const statsSection = document.querySelector('.stats');
-    if (statsSection) {
-        const statsObserver = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting) {
-                animateCounters();
-                statsObserver.unobserve(statsSection);
-            }
-        }, { threshold: 0.3 });
-        statsObserver.observe(statsSection);
-    }
 
     // --- Generate particles ---
     const particlesContainer = document.querySelector('.hero-particles');
