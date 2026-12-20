@@ -51,21 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     revealElements.forEach(el => revealObserver.observe(el));
 
-    // --- Generate particles ---
-    const particlesContainer = document.querySelector('.hero-particles');
-    if (particlesContainer) {
-        for (let i = 0; i < 30; i++) {
-            const particle = document.createElement('div');
-            particle.classList.add('particle');
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDelay = Math.random() * 8 + 's';
-            particle.style.animationDuration = (6 + Math.random() * 6) + 's';
-            particle.style.width = (2 + Math.random() * 3) + 'px';
-            particle.style.height = particle.style.width;
-            particlesContainer.appendChild(particle);
-        }
-    }
-
     // --- Active nav link on scroll ---
     const sections = document.querySelectorAll('section[id]');
     const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
