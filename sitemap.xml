@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://cible.com.eg/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://cible.com.eg/assets/hero-nile.jpg</image:loc>
+      <image:title>سيبل العقارية — إطلالة بانورامية على النيل والقاهرة</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cible.com.eg/assets/about-nile-interior.jpg</image:loc>
+      <image:title>شقة فاخرة بإطلالة على النيل — سيبل العقارية</image:title>
+    </image:image>
+  </url>
+</urlset>
