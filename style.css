@@ -354,7 +354,8 @@ button:focus-visible {
     top: 50%;
     left: 50%;
     width: min(760px, 90vw);
-    height: auto;
+    aspect-ratio: 562 / 520;
+    background: url('assets/logo-watermark.svg') center center / contain no-repeat;
     transform: translate(-50%, -48%);
     opacity: 0.08;
     z-index: 2;
