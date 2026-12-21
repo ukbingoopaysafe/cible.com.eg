@@ -700,6 +700,41 @@ button:focus-visible {
     line-height: 1.8;
 }
 
+.service-card--wide {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    text-align: right;
+    padding: 32px 40px;
+}
+
+.service-card--wide .service-icon {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.service-card--wide .service-card-body h3 {
+    margin-bottom: 8px;
+}
+
+.service-card--wide .service-card-body p {
+    max-width: 780px;
+}
+
+@media (max-width: 768px) {
+    .service-card--wide {
+        flex-direction: column;
+        text-align: center;
+        padding: 36px 26px;
+        gap: 18px;
+    }
+
+    .service-card--wide .service-icon {
+        margin: 0 auto;
+    }
+}
+
 /* --- WHY US SECTION --- */
 .why-us {
     padding: 120px 0;
@@ -1664,6 +1699,132 @@ button:focus-visible {
     color: var(--color-bg-primary);
     border-color: var(--color-gold);
     transform: translateY(-3px);
+}
+
+/* --- UNIFIED PHOTOGRAPHIC & TONAL CANVAS --- */
+.about,
+.services,
+.destinations,
+.why-us,
+.faq,
+.contact,
+.areas-compare,
+.communities,
+.process,
+.inquiry {
+    background-color: var(--color-bg-primary);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* Remove harsh hard-edged separators for seamless section flow */
+.services::before,
+.why-us::before {
+    opacity: 0.16;
+}
+
+.communities {
+    border-top: none;
+    border-bottom: none;
+}
+
+/* Unified calm scrim: every section fades seamlessly to #0f2927 at top & bottom */
+.about {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.90) 48%, rgba(15, 41, 39, 1) 100%),
+        url('assets/hero-nile.jpg');
+}
+
+.services {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.86) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/section-architecture.jpg');
+}
+
+.destinations {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.84) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/section-compound.jpg');
+}
+
+.why-us {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.90) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/section-architecture.jpg');
+}
+
+.faq {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.91) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/section-compound.jpg');
+}
+
+.contact {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.85) 50%, rgba(11, 30, 28, 0.98) 100%),
+        url('assets/hero-nile.jpg');
+}
+
+.areas-compare {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.90) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/hero-nile.jpg');
+}
+
+.communities {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.84) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/section-compound.jpg');
+}
+
+.process {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.86) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/section-architecture.jpg');
+}
+
+.inquiry {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.86) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/hero-nile.jpg');
+}
+
+.footer {
+    background: #0b1e1c;
+    border-top: 1px solid rgba(196, 163, 105, 0.18);
+}
+
+/* Single cohesive glass-card language across every section */
+.about-feature,
+.service-card,
+.area-card,
+.why-card,
+.faq-item,
+.community-card,
+.process-step,
+.compare-table-wrap,
+.inquiry-form-card,
+.inquiry-map-card,
+.contact-method,
+.contact-cta {
+    background: rgba(12, 34, 32, 0.76);
+    border-color: rgba(196, 163, 105, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.about-feature:hover,
+.service-card:hover,
+.area-card:hover,
+.why-card:hover,
+.faq-item:hover,
+.faq-item[open],
+.community-card:hover,
+.process-step:hover,
+.contact-method:hover {
+    background: rgba(20, 52, 49, 0.86);
+    border-color: rgba(196, 163, 105, 0.42);
 }
 
 /* --- MOBILE RESPONSIVE --- */
