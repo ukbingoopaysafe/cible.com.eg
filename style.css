@@ -1827,6 +1827,273 @@ button:focus-visible {
     border-color: rgba(196, 163, 105, 0.42);
 }
 
+/* --- ARTICLES HUB --- */
+.articles-section {
+    padding: 96px 0 110px;
+    background-color: var(--color-bg-primary);
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.88) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/section-architecture.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.article-card {
+    background: rgba(12, 34, 32, 0.78);
+    border: 1px solid rgba(196, 163, 105, 0.2);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.article-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(196, 163, 105, 0.45);
+    background: rgba(20, 52, 49, 0.88);
+}
+
+.article-thumb {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.article-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.article-card:hover .article-thumb img {
+    transform: scale(1.04);
+}
+
+.article-body {
+    padding: 26px 28px 30px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+}
+
+.article-tag {
+    color: var(--color-gold-light);
+    background: rgba(196, 163, 105, 0.12);
+    border: 1px solid rgba(196, 163, 105, 0.28);
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.article-body h2 {
+    font-family: var(--font-display-ar);
+    font-size: 1.45rem;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    margin-bottom: 12px;
+}
+
+.article-body h2 a {
+    transition: color var(--transition-fast);
+}
+
+.article-body h2 a:hover {
+    color: var(--color-gold-light);
+}
+
+.article-body p {
+    color: var(--color-text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.85;
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .article-body {
+        padding: 22px 20px 26px;
+    }
+}
+
+/* --- LEGAL GUIDE / EDITORIAL PAGES --- */
+.guide-meta {
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    margin: -10px auto 26px;
+}
+
+.guide-meta strong {
+    color: var(--color-gold-light);
+    font-weight: 600;
+}
+
+.guide-section {
+    padding: 80px 0;
+    background-color: var(--color-bg-primary);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+#summary.guide-section {
+    padding-top: 40px;
+    padding-bottom: 30px;
+}
+
+#real-estate-tax.guide-section {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.89) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/section-architecture.jpg');
+}
+
+#registration.guide-section {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.87) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/hero-nile.jpg');
+}
+
+#comparison.guide-section {
+    background-image:
+        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.9) 50%, rgba(15, 41, 39, 1) 100%),
+        url('assets/section-compound.jpg');
+}
+
+.guide-header {
+    max-width: 780px;
+    margin-bottom: 36px;
+}
+
+.guide-header h2 {
+    font-family: var(--font-display-ar);
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    color: var(--color-text-primary);
+    line-height: 1.35;
+}
+
+.guide-header p:last-child {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.takeaways-box {
+    background: rgba(12, 34, 32, 0.82);
+    border: 1px solid rgba(196, 163, 105, 0.3);
+    border-right: 4px solid var(--color-gold);
+    border-radius: var(--radius-md);
+    padding: 32px 34px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.takeaways-box h2 {
+    font-family: var(--font-display-ar);
+    font-size: 1.4rem;
+    color: var(--color-gold-light);
+    margin-bottom: 18px;
+}
+
+.takeaways-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 28px;
+}
+
+.takeaways-grid li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+}
+
+.takeaways-grid i {
+    color: var(--color-gold);
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.takeaways-grid strong {
+    color: var(--color-text-primary);
+}
+
+.guide-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 18px 22px;
+    background: rgba(12, 34, 32, 0.72);
+    border: 1px solid rgba(196, 163, 105, 0.22);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+}
+
+.guide-disclaimer i {
+    color: var(--color-gold);
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.card-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    transition: color var(--transition-fast), gap var(--transition-fast);
+}
+
+.card-inline-link:hover {
+    color: var(--color-gold-light);
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .takeaways-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .takeaways-box {
+        padding: 24px 20px;
+    }
+
+    .guide-section {
+        padding: 64px 0;
+    }
+}
+
 /* --- MOBILE RESPONSIVE --- */
 @media (max-width: 1024px) {
     .about-grid {

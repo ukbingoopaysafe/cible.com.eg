@@ -21,8 +21,28 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://cible.com.eg/assets/about-nile-interior.jpg</image:loc>
-      <image:title>مناطق التغطية والكمبوندات الراقية — سيبل العقارية</image:title>
+      <image:loc>https://cible.com.eg/assets/article-cairo-map.jpg</image:loc>
+      <image:title>وجهاتنا والمجتمعات الراقية — سيبل العقارية</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cible.com.eg/articles.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://cible.com.eg/assets/hero-nile.jpg</image:loc>
+      <image:title>مقالات ورؤى عقارية — سيبل العقارية</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cible.com.eg/legal-guide.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://cible.com.eg/assets/article-tax-legal.jpg</image:loc>
+      <image:title>دليل الضريبة العقارية والتسجيل بالشهر العقاري في مصر — سيبل العقارية</image:title>
     </image:image>
   </url>
 </urlset>
