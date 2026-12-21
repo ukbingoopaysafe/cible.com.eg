@@ -85,4 +85,29 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.1 });
         staggerObserver.observe(parent);
     });
+
+    // --- Structured WhatsApp inquiry builder ---
+    const inquiryForm = document.getElementById('whatsapp-inquiry-form');
+    if (inquiryForm) {
+        inquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const purpose = document.getElementById('inq-purpose')?.value || '';
+            const area = document.getElementById('inq-area')?.value || '';
+            const type = document.getElementById('inq-type')?.value || '';
+            const name = document.getElementById('inq-name')?.value.trim() || '';
+            const notes = document.getElementById('inq-notes')?.value.trim() || '';
+
+            const lines = [
+                'أهلاً سيبل العقارية، أرغب في ترشيح وحدات مناسبة:',
+                `• نوع الطلب: ${purpose}`,
+                `• المنطقة المفضلة: ${area}`,
+                `• نوع الوحدة: ${type}`
+            ];
+            if (name) lines.push(`• الاسم: ${name}`);
+            if (notes) lines.push(`• ملاحظات: ${notes}`);
+
+            const url = `https://wa.me/201111550300?text=${encodeURIComponent(lines.join('\n'))}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
 });
