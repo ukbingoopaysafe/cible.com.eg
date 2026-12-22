@@ -2568,6 +2568,11 @@ button:focus-visible {
     will-change: opacity;
 }
 
+/* Keep the video layer blank until its first decoded frame is ready. */
+.hero > video.hero-bg {
+    background: none;
+}
+
 .hero-bg.is-active {
     opacity: 1;
 }

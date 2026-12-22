@@ -10,6 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
         let activeVideo = heroVideos.find(video => video.classList.contains('is-active')) || heroVideos[0];
         let nextVideo = heroVideos.find(video => video !== activeVideo);
         let transitionStarted = false;
+        const initialVideo = activeVideo;
+        const revealInitialFrame = () => initialVideo.classList.add('is-active');
+
+        initialVideo.addEventListener('playing', revealInitialFrame, { once: true });
+        if (initialVideo.readyState >= 2 && !initialVideo.paused) revealInitialFrame();
 
         const startNextVideo = async () => {
             if (transitionStarted || !Number.isFinite(activeVideo.duration)) return;
