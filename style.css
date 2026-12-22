@@ -2314,3 +2314,128 @@ button:focus-visible {
         opacity: 0.05;
     }
 }
+
+
+/* --- Refined editorial motion layer --- */
+:root {
+    --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep the hero calm: one entrance, no continuous pulsing. */
+.hero-logo {
+    animation: hero-mark-in 900ms var(--motion-ease) both;
+}
+
+.hero-title,
+.hero-title-en,
+.hero-tagline,
+.hero-sub,
+.hero-buttons,
+.hero-areas {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: hero-copy-in 700ms var(--motion-ease) both;
+}
+
+.hero-title { animation-delay: 120ms; }
+.hero-title-en { animation-delay: 190ms; }
+.hero-tagline { animation-delay: 270ms; }
+.hero-sub { animation-delay: 350ms; }
+.hero-buttons { animation-delay: 440ms; }
+.hero-areas { animation-delay: 540ms; }
+
+@keyframes hero-mark-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes hero-copy-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Editorial reveal: softer than the previous 40px lift and less distracting. */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(3px);
+    transition:
+        opacity 760ms var(--motion-ease),
+        transform 760ms var(--motion-ease),
+        filter 760ms var(--motion-ease);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* Let images feel alive without turning the page into a gallery animation. */
+.about-image-frame img {
+    transition: transform 900ms var(--motion-ease), filter 900ms var(--motion-ease);
+}
+
+.about-image-frame:hover img {
+    transform: scale(1.025);
+    filter: saturate(1.04);
+}
+
+/* Quiet feedback for cards: preserve the existing lift and add a restrained image-like sheen. */
+.service-card,
+.area-card,
+.why-card,
+.about-feature,
+.contact-method {
+    will-change: transform;
+}
+
+.service-card:hover,
+.area-card:hover,
+.why-card:hover,
+.about-feature:hover,
+.contact-method:hover {
+    transition-timing-function: var(--motion-ease);
+}
+
+/* Draw section rules instead of making them jump into place. */
+.gold-line {
+    transform-origin: right center;
+}
+
+.reveal.gold-line {
+    transform: scaleX(0.35);
+}
+
+.reveal.gold-line.active {
+    transform: scaleX(1);
+}
+
+/* Respect visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal,
+    .reveal.active,
+    .hero-title,
+    .hero-title-en,
+    .hero-tagline,
+    .hero-sub,
+    .hero-buttons,
+    .hero-areas,
+    .hero-logo {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
