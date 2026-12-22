@@ -4,6 +4,49 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    // --- Seamless hero-video loop: crossfade into a second player before the first ends ---
+    const heroVideos = Array.from(document.querySelectorAll('.hero-bg'));
+    if (heroVideos.length === 2) {
+        let activeVideo = heroVideos.find(video => video.classList.contains('is-active')) || heroVideos[0];
+        let nextVideo = heroVideos.find(video => video !== activeVideo);
+        let transitionStarted = false;
+
+        const startNextVideo = async () => {
+            if (transitionStarted || !Number.isFinite(activeVideo.duration)) return;
+            transitionStarted = true;
+            nextVideo.currentTime = 0;
+            try {
+                await nextVideo.play();
+                nextVideo.classList.add('is-active');
+                activeVideo.classList.remove('is-active');
+
+                window.setTimeout(() => {
+                    activeVideo.pause();
+                    activeVideo.currentTime = 0;
+                    [activeVideo, nextVideo] = [nextVideo, activeVideo];
+                    transitionStarted = false;
+                }, 950);
+            } catch (error) {
+                // Keep the current player visible if the browser cannot start the standby player.
+                transitionStarted = false;
+            }
+        };
+
+        heroVideos.forEach(video => {
+            video.addEventListener('timeupdate', () => {
+                if (video === activeVideo && activeVideo.duration - activeVideo.currentTime <= 1.4) {
+                    startNextVideo();
+                }
+            });
+            video.addEventListener('ended', () => {
+                if (video === activeVideo && !transitionStarted) {
+                    activeVideo.currentTime = 0;
+                    activeVideo.play().catch(() => {});
+                }
+            });
+        });
+    }
+
     // --- Navbar scroll effect ---
     const navbar = document.querySelector('.navbar');
     const handleNavScroll = () => {
