@@ -2557,3 +2557,10 @@ button:focus-visible {
         animation: none !important;
     }
 }
+
+
+/* Stabilized hero video: let the source footage carry the motion without a second transform layer. */
+.hero-bg {
+    transform: scale(1.06);
+    animation: none;
+}
