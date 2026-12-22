@@ -2439,3 +2439,121 @@ button:focus-visible {
         filter: none;
     }
 }
+
+
+/* --- Cinematic hero motion graphic --- */
+.hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background: url('assets/hero-nile.jpg') center center / cover no-repeat;
+    transform: scale(1.04);
+    animation: hero-video-drift 14s ease-in-out infinite alternate;
+    filter: saturate(0.92) contrast(1.04);
+}
+
+@keyframes hero-video-drift {
+    from { transform: scale(1.04) translate3d(0, 0, 0); }
+    to { transform: scale(1.10) translate3d(-0.7%, -0.35%, 0); }
+}
+
+.hero-overlay {
+    background:
+        radial-gradient(circle at 50% 44%, rgba(24, 63, 60, 0.40) 0%, rgba(11, 30, 28, 0.78) 74%),
+        linear-gradient(180deg, rgba(11, 30, 28, 0.88) 0%, rgba(15, 41, 39, 0.40) 44%, rgba(15, 41, 39, 0.98) 100%);
+}
+
+.hero-overlay::before,
+.hero-overlay::after {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+}
+
+.hero-overlay::before {
+    background: linear-gradient(112deg, transparent 36%, rgba(196, 163, 105, 0.10) 49%, transparent 61%);
+    transform: translateX(-55%);
+    animation: hero-light-sweep 11s var(--motion-ease) infinite;
+}
+
+.hero-overlay::after {
+    background: radial-gradient(ellipse at 50% 38%, transparent 0%, rgba(5, 18, 17, 0.18) 56%, rgba(5, 18, 17, 0.52) 100%);
+    animation: hero-vignette-breathe 8s ease-in-out infinite alternate;
+}
+
+@keyframes hero-light-sweep {
+    0%, 28% { transform: translateX(-55%); opacity: 0; }
+    42% { opacity: 1; }
+    72%, 100% { transform: translateX(55%); opacity: 0; }
+}
+
+@keyframes hero-vignette-breathe {
+    from { opacity: 0.72; }
+    to { opacity: 1; }
+}
+
+.hero-grid-lines {
+    background-size: 160px 160px;
+    animation: grid-drift 24s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes grid-drift {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 160px 160px, 160px 160px; }
+}
+
+.hero-watermark {
+    animation: watermark-float 12s ease-in-out infinite alternate;
+}
+
+@keyframes watermark-float {
+    from { transform: translate(-50%, -48%) scale(0.98) rotate(-1deg); opacity: 0.055; }
+    to { transform: translate(-50%, -50%) scale(1.035) rotate(1deg); opacity: 0.11; }
+}
+
+.hero-content {
+    animation: hero-content-focus 1100ms var(--motion-ease) both;
+}
+
+@keyframes hero-content-focus {
+    from { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(5px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.hero-buttons .btn-primary,
+.hero-buttons .btn-secondary {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-buttons .btn-primary::after,
+.hero-buttons .btn-secondary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -75%;
+    width: 42%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    transform: skewX(-18deg);
+    transition: right 700ms var(--motion-ease);
+}
+
+.hero-buttons .btn-primary:hover::after,
+.hero-buttons .btn-secondary:hover::after {
+    right: 125%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg,
+    .hero-grid-lines,
+    .hero-watermark,
+    .hero-content,
+    .hero-overlay::before,
+    .hero-overlay::after {
+        animation: none !important;
+    }
+}
