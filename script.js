@@ -76,9 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const staggerObserver = new IntersectionObserver((entries) => {
             if (entries[0].isIntersecting) {
                 Array.from(children).forEach((child, i) => {
-                    setTimeout(() => {
-                        child.classList.add('active');
-                    }, i * 120);
+                    child.style.setProperty('--reveal-delay', `${i * 75}ms`);
+                    requestAnimationFrame(() => child.classList.add('active'));
                 });
                 staggerObserver.unobserve(parent);
             }

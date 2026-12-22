@@ -2202,6 +2202,86 @@ button:focus-visible {
     }
 }
 
+/* --- Refined editorial motion layer --- */
+:root {
+    --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Calm one-shot hero entrance (no continuous pulsing) */
+.hero-logo {
+    animation: hero-mark-in 650ms var(--motion-ease) both;
+}
+
+.hero-title,
+.hero-title-en,
+.hero-tagline,
+.hero-sub,
+.hero-buttons,
+.hero-areas {
+    animation: hero-copy-in 560ms var(--motion-ease) both;
+}
+
+.hero-title { animation-delay: 40ms; }
+.hero-title-en { animation-delay: 90ms; }
+.hero-tagline { animation-delay: 140ms; }
+.hero-sub { animation-delay: 190ms; }
+.hero-buttons { animation-delay: 240ms; }
+.hero-areas { animation-delay: 280ms; }
+
+@keyframes hero-mark-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes hero-copy-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Smooth GPU-friendly editorial reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 680ms var(--motion-ease),
+        transform 680ms var(--motion-ease);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Subtle hover depth on about image */
+.about-image-frame img {
+    transition: transform 800ms var(--motion-ease), filter 800ms var(--motion-ease);
+}
+
+.about-image-frame:hover img {
+    transform: scale(1.025);
+    filter: saturate(1.04);
+}
+
+/* Draw section rules cleanly: centered by default, right-origin when aligned right */
+.gold-line {
+    transform-origin: center center;
+}
+
+.about-text .gold-line,
+.contact-info .gold-line,
+.gold-line.left-aligned {
+    transform-origin: right center;
+}
+
+.reveal.gold-line {
+    transform: scaleX(0.35);
+}
+
+.reveal.gold-line.active {
+    transform: scaleX(1);
+}
+
 /* --- Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -2214,9 +2294,18 @@ button:focus-visible {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 
-    .reveal {
+    .reveal,
+    .reveal.active,
+    .hero-logo,
+    .hero-title,
+    .hero-title-en,
+    .hero-tagline,
+    .hero-sub,
+    .hero-buttons,
+    .hero-areas {
         opacity: 1;
         transform: none;
     }
