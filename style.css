@@ -1733,61 +1733,61 @@ button:focus-visible {
 /* Unified calm scrim: every section fades seamlessly to #0f2927 at top & bottom */
 .about {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.90) 48%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.50) 48%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/hero-nile.jpg');
 }
 
 .services {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.86) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.48) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/section-architecture.jpg');
 }
 
 .destinations {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.84) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.48) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/section-compound.jpg');
 }
 
 .why-us {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.90) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.50) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/section-architecture.jpg');
 }
 
 .faq {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.91) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.52) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/section-compound.jpg');
 }
 
 .contact {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.85) 50%, rgba(11, 30, 28, 0.98) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.48) 50%, rgba(11, 30, 28, 0.84) 100%),
         url('assets/hero-nile.jpg');
 }
 
 .areas-compare {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.90) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.50) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/hero-nile.jpg');
 }
 
 .communities {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.84) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.48) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/section-compound.jpg');
 }
 
 .process {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.86) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.48) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/section-architecture.jpg');
 }
 
 .inquiry {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.86) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.48) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/hero-nile.jpg');
 }
 
@@ -1809,7 +1809,7 @@ button:focus-visible {
 .inquiry-map-card,
 .contact-method,
 .contact-cta {
-    background: rgba(12, 34, 32, 0.76);
+    background: rgba(12, 34, 32, 0.62);
     border-color: rgba(196, 163, 105, 0.18);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -1824,7 +1824,7 @@ button:focus-visible {
 .community-card:hover,
 .process-step:hover,
 .contact-method:hover {
-    background: rgba(20, 52, 49, 0.86);
+    background: rgba(20, 52, 49, 0.74);
     border-color: rgba(196, 163, 105, 0.42);
 }
 
@@ -1833,7 +1833,7 @@ button:focus-visible {
     padding: 96px 0 110px;
     background-color: var(--color-bg-primary);
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.88) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.50) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/section-architecture.jpg');
     background-size: cover;
     background-position: center center;
@@ -1847,7 +1847,7 @@ button:focus-visible {
 }
 
 .article-card {
-    background: rgba(12, 34, 32, 0.78);
+    background: rgba(12, 34, 32, 0.64);
     border: 1px solid rgba(196, 163, 105, 0.2);
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -1861,7 +1861,7 @@ button:focus-visible {
 .article-card:hover {
     transform: translateY(-4px);
     border-color: rgba(196, 163, 105, 0.45);
-    background: rgba(20, 52, 49, 0.88);
+    background: rgba(20, 52, 49, 0.76);
 }
 
 .article-thumb {
@@ -1969,19 +1969,19 @@ button:focus-visible {
 
 #real-estate-tax.guide-section {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.89) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.50) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/section-architecture.jpg');
 }
 
 #registration.guide-section {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.87) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.50) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/hero-nile.jpg');
 }
 
 #comparison.guide-section {
     background-image:
-        linear-gradient(180deg, rgba(15, 41, 39, 1) 0%, rgba(15, 41, 39, 0.9) 50%, rgba(15, 41, 39, 1) 100%),
+        linear-gradient(180deg, rgba(15, 41, 39, 0.82) 0%, rgba(15, 41, 39, 0.50) 50%, rgba(15, 41, 39, 0.82) 100%),
         url('assets/section-compound.jpg');
 }
 
@@ -2460,8 +2460,8 @@ button:focus-visible {
 
 .hero-overlay {
     background:
-        radial-gradient(circle at 50% 44%, rgba(24, 63, 60, 0.40) 0%, rgba(11, 30, 28, 0.78) 74%),
-        linear-gradient(180deg, rgba(11, 30, 28, 0.88) 0%, rgba(15, 41, 39, 0.40) 44%, rgba(15, 41, 39, 0.98) 100%);
+        radial-gradient(circle at 50% 44%, rgba(24, 63, 60, 0.24) 0%, rgba(11, 30, 28, 0.48) 74%),
+        linear-gradient(180deg, rgba(11, 30, 28, 0.64) 0%, rgba(15, 41, 39, 0.28) 44%, rgba(15, 41, 39, 0.78) 100%);
 }
 
 .hero-overlay::before,
@@ -2479,7 +2479,7 @@ button:focus-visible {
 }
 
 .hero-overlay::after {
-    background: radial-gradient(ellipse at 50% 38%, transparent 0%, rgba(5, 18, 17, 0.18) 56%, rgba(5, 18, 17, 0.52) 100%);
+    background: radial-gradient(ellipse at 50% 38%, transparent 0%, rgba(5, 18, 17, 0.18) 56%, rgba(5, 18, 17, 0.28) 100%);
     animation: hero-vignette-breathe 8s ease-in-out infinite alternate;
 }
 
