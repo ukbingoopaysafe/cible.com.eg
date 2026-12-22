@@ -86,6 +86,29 @@ document.addEventListener('DOMContentLoaded', () => {
         staggerObserver.observe(parent);
     });
 
+    // --- Conversion event tracking (GA4 / GTM / Meta CAPI via dataLayer) ---
+    const trackEvent = (eventName, params = {}) => {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params);
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        const section = link.closest('section, nav, footer');
+        const location = section?.id || section?.tagName.toLowerCase() || 'page';
+
+        if (href.startsWith('https://wa.me/')) {
+            trackEvent('whatsapp_click', { link_location: location });
+        } else if (href.startsWith('https://whatsapp.com/channel/')) {
+            trackEvent('whatsapp_channel_click', { link_location: location });
+        } else if (href.startsWith('tel:')) {
+            trackEvent('phone_click', { link_location: location });
+        }
+    });
+
     // --- Structured WhatsApp inquiry builder ---
     const inquiryForm = document.getElementById('whatsapp-inquiry-form');
     if (inquiryForm) {
@@ -96,6 +119,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const type = document.getElementById('inq-type')?.value || '';
             const name = document.getElementById('inq-name')?.value.trim() || '';
             const notes = document.getElementById('inq-notes')?.value.trim() || '';
+
+            trackEvent('generate_lead', {
+                lead_source: 'whatsapp_inquiry_form',
+                purpose,
+                area,
+                unit_type: type
+            });
 
             const lines = [
                 'أهلاً سيبل العقارية، أرغب في ترشيح وحدات مناسبة:',
